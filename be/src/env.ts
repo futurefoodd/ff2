@@ -2,15 +2,13 @@ import "dotenv/config"
 import dotenv from "dotenv"
 
 dotenv.config({
-  path: process.env.NODE_ENV === "production" ? ".env.production" : ".env",
+  path: process.env.NODE_ENV === "production" ? ".env.production" : ".env.development",
 })
 
 export const env = {
   port: Number(process.env.PORT) || 8443,
-  jwtSecret: process.env.JWT_SECRET || "change-me-super-secret",
-  jwtExpiresIn: process.env.JWT_EXPIRES_IN || "1h",
   corsOrigin: process.env.CORS_ORIGIN || "http://localhost:5173",
-  nodeEnv: process.env.NODE_ENV || "dev",
+  nodeEnv: process.env.NODE_ENV || "development",
   logLevel: process.env.LOG_LEVEL || "info",
   baseUrl:
     process.env.BASE_URL + ":" + process.env.PORT || "http://localhost:8443",
