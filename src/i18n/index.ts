@@ -19,8 +19,8 @@ const en = {
     home: "Home",
     products: "Products",
     doctorsForum: "Doctors forum",
-    dietetics: "Dietetics",
-    upskill: "Upskill",
+    dietetics: "Food & Farm",
+    upskill: "Food Stories",
     tour: "Tour",
   },
   auth: {
@@ -108,7 +108,7 @@ const en = {
       meta: "Sign up with Meta",
       hasAccount: "Already have an account? <signIn>Sign in</signIn>",
       imageAlt:
-        "Roselle, soursop, grains, and fruit pastilles arranged as a botanical wellness still life",
+        "Fruit chews, berries, and grains arranged as a colorful food still life",
     },
   },
 }

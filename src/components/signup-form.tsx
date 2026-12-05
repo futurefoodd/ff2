@@ -264,7 +264,7 @@ export function SignupForm({
           </div>
           <div className="relative hidden bg-muted md:block">
             <img
-              src="/sign-up-wellness.webp"
+              src="/fruit_chews_product_set.png"
               alt={t("auth.signUp.imageAlt")}
               className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.45]"
             />
