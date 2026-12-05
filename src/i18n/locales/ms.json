@@ -16,10 +16,10 @@
     "home": "Utama",
     "products": "Produk",
     "doctorsForum": "Forum doktor",
-    "dietetics": "Dietetik",
+    "dietetics": "Makanan & Ladang",
     "nutritionGuides": "Panduan pemakanan",
     "mealPlans": "Pelan hidangan",
-    "upskill": "Tingkatkan kemahiran",
+    "upskill": "Kisah Makanan",
     "tour": "Lawatan"
   },
   "auth": {
@@ -51,7 +51,7 @@
       "google": "Daftar dengan Google",
       "meta": "Daftar dengan Meta",
       "hasAccount": "Sudah mempunyai akaun? <signIn>Log masuk</signIn>",
-      "imageAlt": "Rosel, durian belanda, bijirin dan pastil buah disusun sebagai gubahan kesejahteraan botani"
+      "imageAlt": "Gula-gula kunyah buah, beri dan bijirin disusun sebagai gubahan makanan berwarna-warni"
     }
   },
   "dynamic": {

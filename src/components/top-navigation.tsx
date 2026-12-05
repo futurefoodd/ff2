@@ -32,13 +32,13 @@ import { useAuth } from "@/contexts/auth-context"
 const navigationItems = [
   "home",
   "products",
-  "doctorsForum",
+  // "doctorsForum",
   "upskill",
   "tour",
 ] as const
 
 function navigationTo(item: (typeof navigationItems)[number]) {
-  if (item === "doctorsForum") return "/doctors-forum"
+  // if (item === "doctorsForum") return "/doctors-forum"
 
   return `/${item}`
 }
@@ -51,16 +51,16 @@ export function TopNavigation() {
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false)
   const dieteticsItems = [
+    // {
+    //   label: "Our Food Story",
+    //   to: "/dual-therapy",
+    // },
     {
-      label: "Dual Therapy & Nutrient Synergy",
-      to: "/dual-therapy",
-    },
-    {
-      label: "Gut-Brain Axis & Probiotics",
+      label: "Fruit Chews",
       to: "/gut-brain-axis-probiotics",
     },
     {
-      label: "Bio-Therapeutics in Neurodivergence",
+      label: "Food & Family",
       to: "/bio-therapeutics-neurodivergence",
     },
     {

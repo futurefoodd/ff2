@@ -34,11 +34,10 @@ export function ProductsPage() {
             Products
           </p>
           <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">
-            Find the right support for your routine
+            Fruit-forward treats for everyday snacking
           </h1>
           <p className="mt-5 text-lg leading-8 text-muted-foreground">
-            Explore our collection of products, each designed to make everyday
-            wellness feel more achievable.
+            Explore the Future Foods range of soft, chewy fruit treats.
           </p>
         </div>
 

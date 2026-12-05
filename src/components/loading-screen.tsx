@@ -11,7 +11,7 @@ export function LoadingScreen() {
           viewBox="0 0 240 190"
           fill="none"
           role="img"
-          aria-label="Future Foods NVC3 logo floating among green leaves"
+          aria-label="Future Foods logo floating among green leaves"
           xmlns="http://www.w3.org/2000/svg"
         >
           <style>{`

@@ -16,10 +16,10 @@
     "home": "首页",
     "products": "产品",
     "doctorsForum": "医生论坛",
-    "dietetics": "营养学",
+    "dietetics": "食品与农场",
     "nutritionGuides": "营养指南",
     "mealPlans": "膳食计划",
-    "upskill": "技能提升",
+    "upskill": "美食故事",
     "tour": "导览"
   },
   "auth": {
@@ -51,7 +51,7 @@
       "google": "使用 Google 注册",
       "meta": "使用 Meta 注册",
       "hasAccount": "已经有账户？<signIn>登录</signIn>",
-      "imageAlt": "洛神花、刺果番荔枝、谷物和水果软糖组成的植物健康静物"
+      "imageAlt": "水果软糖、莓果和谷物组成的缤纷美食静物"
     }
   },
   "dynamic": {

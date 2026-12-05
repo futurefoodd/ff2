@@ -1,5 +1,4 @@
-import { CalendarDays, CheckCircle2, Mail, Phone, Star } from "lucide-react"
-import { useEffect, useState } from "react"
+import { Mail, Phone } from "lucide-react"
 import { Link, Outlet } from "react-router-dom"
 
 import { CookieConsent } from "@/components/cookie-consent"
@@ -15,13 +14,11 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
 import {
   Carousel,
-  type CarouselApi,
   CarouselContent,
   CarouselItem,
   CarouselNext,
@@ -30,209 +27,55 @@ import {
 
 const heroSlides = [
   {
-    image: "/landing_image_1.webp",
-    alt: "Future Foods NVC3 pro-collagen soft pastilles and daily nutrition blend",
+    image: "/landing_image_1_snack_v5.webp",
+    alt: "Future Foods fruit chews jar and snack carton",
   },
   {
-    image: "/landing_image_2.webp",
-    alt: "Future Foods Women's Wellness pastilles and nutrition blend",
+    image: "/landing_image_2_snack_v5.webp",
+    alt: "Future Foods fruit chews carton",
   },
   {
-    image: "/landing_image_3.webp",
-    alt: "Future Foods NVC3 soft pastilles and sublingual nutrition formulation",
+    image: "/landing_image_3_snack_v5.webp",
+    alt: "Future Foods fruit chews jar held in hand",
   },
   {
-    image: "/landing_image_4.webp",
-    alt: "Future Foods Farm to Pharmacy promise and organic farming photographs",
+    image: "/landing_image_4_snack_v5.webp",
+    alt: "Future Foods local farm and harvest photographs",
   },
 ]
 
 const announcements = [
   {
-    image: "/nutrition-future.jpeg",
-    alt: "Community outreach & Consumer Education for young Smokers & Vapers",
-    date: "",
-    title: "Community outreach & Consumer Education for young Smokers & Vapers",
-    description: "Be A Part of Our Nation's Future.",
-  },
-  {
-    image: "/product-trial.jpeg",
-    alt: "Supervised product trial",
-    date: "",
-    title: "Supervised product trial",
-    description:
-      "Fast Absorbing Organic Nutrients for Smokers & Vapers",
-  },
-]
-
-const testimonials = [
-  {
-    name: "Carol Lee",
-    designation: "Fitness Enthusiast",
-    quote:
-      "These nutrient rich soft pastilles helps your good bacteria in your gut to grow and stay strong. Your own probiotics help you better digest food and absorb important nutrients, can stop sugar cravings and even improve your mood.",
-  },
-  {
-    name: "Kathijah Ibrahim",
-    designation: "Deputy Director, MOE",
-    quote:
-      "These soft pastilles are well formulated to help your body better absorb natural vitamin C, amino acids, dietary calcium and magnesium for muscle recovery and stronger bones. I also have improved joint flexibility and have less pain.",
-  },
-  {
-    name: "Selina Gan",
-    designation: "Founder of OPIKA ORGANIC",
-    quote:
-      "I feel the Omega 3, MCTs and B vitamins are easily and quickly absorbed in my mouth. I quickly get natural energy to rebound after workouts, recover from daily tiredness and also very much less brain fog.",
-  },
-  {
-    name: "Carine Tan",
-    designation: "Wellness Enthusiast",
-    quote:
-      "I'm currently consuming my first box, and I'm impressed with how my body is responding. The first change I noticed was my energy level — I feel more alert, lighter, and able to work out without feeling drained.👍\n\nAnother big improvement is my skin. I've always had dry areas around my mouth, but lately my skin feels more hydrated and comfortable. It's a nice surprise. I didn't expect so soon.\n\nThe soft pastilles themselves are easy to bring anywhere, easy to consume, and taste really good",
+    image: "/fruit_chews_product_set.png",
+    alt: "Fruit chews jar and carton",
+    title: "Fruit Chews",
+    description: "Soft, fruity bites for everyday snacking.",
+    to: "/gut-brain-axis-probiotics",
   },
 ]
 
 const faqs = [
   {
-    question: "Are our products Halal?",
+    question: "What are Future Foods Fruit Chews?",
     answer:
-      "Yes, each ingredient has its Halal certificate and OEM Halal certification for the production process.",
+      "They are soft, chewy fruit treats made for enjoying as a snack.",
   },
   {
-    question: "What is Pro-Collagen in soft-pastilles?",
+    question: "What do they taste like?",
     answer:
-      "A tasty fruit-based soft pastille made with an organic blend of plant nutrients and halal gelatine that supports collagen synthesis. Soft pastilles are a source of plant-based Ascorbate (Vitamin C) antioxidants and anti-inflammatory compounds to help your body and mind stay active.",
+      "They have a fruity flavour and a soft, chewy texture.",
   },
   {
-    question: "How do these soft-pastilles help my sensitive / ageing skin?",
+    question: "How should I store them?",
     answer:
-      "These nutrient-rich soft-pastilles contain natural amino acids, glycoproteins, polyphenols, and ascorbate (dietary vitamin-c) to reduce skin sensitivity, strengthen joints and nails, and support muscle recovery. These soft-pastilles promote natural collagen and elastin production, helping your skin feel firmer with a healthier glow.",
+      "Keep the pack closed and store it in a cool, dry place away from direct sunlight.",
   },
   {
-    question: "What is Paleo-Prebiotics®?",
+    question: "Where are Future Foods Fruit Chews made?",
     answer:
-      "It’s a unique blend of ancient soluble plant fibres and resistant starches that feed your gut’s good bacteria, improving digestion, nutrient absorption, and easing bowel movement.",
-  },
-  {
-    question: "Why are MCTs included?",
-    answer:
-      "MCT C8 & C10 (from virgin coconut oil) combined with ALA=Omega 3 are energy lipids that quickly refuel your body and brain, keeping you active and refreshed.",
-  },
-  {
-    question: "How should I take these soft-pastilles?",
-    answer:
-      "Place a soft-pastille twice or thrice daily under your tongue for faster absorption, or as advised by your doctor, counsellor, pharmacist, or nutritionist.",
-  },
-  {
-    question: "Are these soft-pastilles safe for everyday use?",
-    answer:
-      "Yes! They are made without any artificial colours, sweeteners, preservatives, or hidden additives. These soft pastilles use Low GI Nipa Fructans from Sarawak’s Gula Apong.",
-  },
-  {
-    question: "What do these soft-pastilles taste like?",
-    answer:
-      "They have a naturally fruity taste from organic ingredients such as roselle, plantain, gooseberry, and soursop, making them enjoyable to take by children, active adults, and older adults.",
-  },
-  {
-    question:
-      "Can these soft-pastilles help with ageing discomforts and keep up with daily demands?",
-    answer:
-      "Yes! The unique blend of natural Vitamin C, amino acids, glycoproteins, polyphenols, and ALA-Omega 3 works together (nutrient synergy) to support muscle recovery, strengthen skin and nails, and improve joint comfort and flexibility; helping you feel alert and ready for daily activity.",
-  },
-  {
-    question: "Are these soft-pastilles suitable for women’s wellness?",
-    answer:
-      "Yes! These soft pastilles are specially crafted to support women’s wellness; helping boost energy and mood, enhance skin hydration, promote hormonal balance, and nurture overall vitality for a beautiful you.",
-  },
-  {
-    question: "How should I store the product?",
-    answer:
-      "Keep the box at or below 28°C, away from sunlight and moisture to maintain freshness.",
-  },
-  {
-    question: "Where are these soft-pastilles made?",
-    answer:
-      "They are professionally formulated and produced in Malaysia by Utara Dietetics & Plant-Based Research in partnership with a HACCP and Halal certified OEM manufacturer.",
-  },
-  {
-    question: "Does this soft-pastille have a five-star product rating?",
-    answer:
-      "Yes! Independent customer reviews and patient feedback to doctors consistently rate our soft pastilles at five stars, reflecting high satisfaction in areas such as taste, effectiveness, overall wellness support, and value for money.",
+      "Future Foods Fruit Chews are made in Malaysia.",
   },
 ]
-
-function TestimonialsCarousel() {
-  const [api, setApi] = useState<CarouselApi>()
-  const [isPaused, setIsPaused] = useState(false)
-
-  useEffect(() => {
-    if (
-      !api ||
-      isPaused ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return
-    }
-
-    const interval = window.setInterval(() => api.scrollNext(), 4500)
-
-    return () => window.clearInterval(interval)
-  }, [api, isPaused])
-
-  return (
-    <Carousel
-      opts={{ align: "start", loop: true }}
-      setApi={setApi}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocusCapture={() => setIsPaused(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) {
-          setIsPaused(false)
-        }
-      }}
-    >
-      <div>
-        <CarouselContent className="py-2">
-          {testimonials.map((testimonial) => (
-            <CarouselItem
-              key={testimonial.name}
-              className="md:basis-1/2 lg:basis-1/3"
-            >
-              <Card className="h-64 gap-0 rounded-3xl border-border/70 py-0 shadow-sm">
-                <CardHeader className="pt-5 pb-3">
-                  <div className="flex gap-1">
-                    {Array.from({ length: 5 }, (_, index) => (
-                      <Star
-                        key={index}
-                        className="size-4 fill-amber-400 text-amber-400"
-                      />
-                    ))}
-                  </div>
-                </CardHeader>
-                <CardContent className="min-h-0 flex-1 [scrollbar-width:thin] overflow-y-auto pb-4 text-foreground">
-                  <p className="text-sm leading-6 whitespace-pre-line">
-                    “{testimonial.quote}”
-                  </p>
-                </CardContent>
-                <CardFooter className="mt-auto shrink-0 flex-col items-start gap-1 border-t bg-card py-4">
-                  <strong>{testimonial.name}</strong>
-                  <span className="text-sm text-muted-foreground">
-                    {testimonial.designation}
-                  </span>
-                </CardFooter>
-              </Card>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-      </div>
-      <div className="mt-6 flex justify-end gap-2">
-        <CarouselPrevious className="static m-0 border-border bg-background text-foreground hover:bg-accent hover:text-accent-foreground" />
-        <CarouselNext className="static m-0 border-border bg-background text-foreground hover:bg-accent hover:text-accent-foreground" />
-      </div>
-    </Carousel>
-  )
-}
 
 export function HomePage() {
   return (
@@ -279,10 +122,6 @@ export function HomePage() {
                   Announcements
                 </h2>
               </div>
-              <p className="max-w-md text-muted-foreground">
-                Helpful updates, expert ideas, and fresh ways to make your
-                wellbeing a priority.
-              </p>
             </div>
             <Carousel opts={{ align: "start" }}>
               <CarouselContent>
@@ -291,34 +130,30 @@ export function HomePage() {
                     key={announcement.title}
                     className="md:basis-1/2 lg:basis-1/3"
                   >
-                    <Card className="h-96 rounded-3xl py-0">
-                      <a
-                        href={announcement.image}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View full poster: ${announcement.title}`}
-                        className="block h-44 shrink-0 overflow-hidden"
-                      >
-                        <img
-                          src={announcement.image}
-                          alt={announcement.alt}
-                          loading="lazy"
-                          className="h-full w-full bg-muted object-cover"
-                        />
-                      </a>
-                      <CardHeader>
-                        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                          <CalendarDays className="size-3.5" />
-                          {announcement.date}
+                    <Link
+                      to={announcement.to}
+                      aria-label={`Read more about ${announcement.title}`}
+                      className="block h-full"
+                    >
+                      <Card className="h-96 rounded-3xl py-0 transition-shadow hover:shadow-lg">
+                        <div className="block h-44 shrink-0 overflow-hidden">
+                          <img
+                            src={announcement.image}
+                            alt={announcement.alt}
+                            loading="lazy"
+                            className="h-full w-full bg-muted object-cover"
+                          />
                         </div>
-                        <CardTitle>{announcement.title}</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <CardDescription className="leading-6">
-                          {announcement.description}
-                        </CardDescription>
-                      </CardContent>
-                    </Card>
+                        <CardHeader>
+                          <CardTitle>{announcement.title}</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <CardDescription className="leading-6">
+                            {announcement.description}
+                          </CardDescription>
+                        </CardContent>
+                      </Card>
+                    </Link>
                   </CarouselItem>
                 ))}
               </CarouselContent>
@@ -333,28 +168,28 @@ export function HomePage() {
         <section className="mx-auto max-w-7xl px-6 py-20 lg:px-12">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold tracking-wide text-primary uppercase">
-              Functional claims
+              A little fruit in every bite
             </p>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight">
-              Built around your everyday needs
+              Soft, chewy, fruit-forward treats
             </h2>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {[
               {
-                title: "Supports Gut Probiotics",
+                title: "Fruity flavour",
                 description:
-                  "These soft pastilles feed your gut probiotics to grow and stay strong. These good microbes help you better digest food and absorb essential nutrients, keep your immune system active, and even improve your mood.",
+                  "A bright, fruit-forward taste in a small, easy-to-enjoy chew.",
               },
               {
-                title: "Strengthens Muscle, Joints & Nails",
+                title: "Soft and chewy",
                 description:
-                  "These clinically formulated soft pastilles helps your body better absorb natural vitamin C, amino acids, polypeptides and dietary calcium for muscle recovery and stronger bones. These soft pastilles have also been studied to reduce inflammation thus supporting joint and ligament flexibility.",
+                  "A smooth, tender texture makes each bite feel like a little treat.",
               },
               {
-                title: "Higher Energy Creating Better Mood",
+                title: "Made for snack time",
                 description:
-                  "Organic ALA Omega 3, MCT 8, MCT10 and B-Complex in these soft pastilles are absorbed quickly in the mouth giving you more natural energy to recover from fatigue, improve attention span and reduce brain fog. These soft pastilles contain polyphenols with natural anti-inflammatory benefits, helping your body rebound after daily walks or workouts.",
+                  "Enjoy a few fruit chews whenever you want something sweet and fruity.",
               },
             ].map((claim, index) => (
               <Card key={claim.title} className="h-96 rounded-3xl shadow-sm">
@@ -362,7 +197,6 @@ export function HomePage() {
                   <span className="text-sm font-semibold text-primary">
                     0{index + 1}
                   </span>
-                  <CheckCircle2 className="mt-5 size-7 text-primary" />
                   <CardTitle className="mt-1 text-lg">{claim.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -379,13 +213,16 @@ export function HomePage() {
           <div className="mx-auto max-w-7xl px-6 lg:px-12">
             <div className="mb-10">
               <p className="text-sm font-semibold tracking-wide text-primary uppercase">
-                Testimonials
+                Fruit Chews
               </p>
               <h2 className="mt-2 text-3xl font-semibold tracking-tight">
-                Loved by people building healthier habits
+                A small, fruity moment in your day
               </h2>
+              <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
+                Soft fruit chews bring a sweet taste and a playful shape to
+                everyday snacking. Keep a pack handy for a simple fruity treat.
+              </p>
             </div>
-            <TestimonialsCarousel />
           </div>
         </section>
 
@@ -423,7 +260,7 @@ export function HomePage() {
               />
             </Link>
             <p className="mt-4 max-w-sm leading-6 text-muted-foreground">
-              'Nutrition on Demand' Fuel your active lifestyle with bioactive foods designed for functional needs and a healthy gut.
+              Future Foods makes soft, fruity chews for everyday snacking.
             </p>
           </div>
           <div>
