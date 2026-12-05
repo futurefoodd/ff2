@@ -1,3 +1,4 @@
 import Stripe from 'stripe';
+import {env} from "../env.js"
 
-export const StripeClient = new Stripe('');
+export const stripeClient = new Stripe(env.stripeSecretKey ?? "");
