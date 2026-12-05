@@ -12,6 +12,10 @@ type CartProduct = {
   slug: string
   name: string
   price: number
+  image: {
+    url: string
+    alt: string
+  } | null
 }
 
 type CartItem = CartProduct & {
