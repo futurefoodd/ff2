@@ -4,6 +4,8 @@ import { App, HomePage } from "@/App"
 import { BioTherapeuticsNeurodivergencePage } from "@/pages/bio-therapeutics-neurodivergence-page"
 import { CartPage } from "@/pages/cart-page"
 import { CheckoutPage } from "@/pages/checkout-page"
+import { PaymentCancelPage } from "@/pages/payment-cancel-page"
+import { PaymentSuccessPage } from "@/pages/payment-success-page"
 import { PageNotFound } from "@/pages/page-not-found"
 import { ProfilePage } from "@/pages/profile-page"
 // import { ConsultationsPage } from "@/pages/consultations-page"
@@ -67,6 +69,8 @@ export const routeTree = [
         children: [
           { path: "cart", Component: CartPage },
           { path: "checkout", Component: CheckoutPage },
+          { path: "payment/success", Component: PaymentSuccessPage },
+          { path: "payment/cancel", Component: PaymentCancelPage },
         ],
       },
     ],
