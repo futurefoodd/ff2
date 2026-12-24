@@ -1,6 +1,6 @@
 # Authentication and Authorization
 
-This document describes the recommended Supabase Auth design for the Future Foods React application. It covers Google OAuth and email/password sign-in, JWTs, session handling, and an organization-aware RBAC data model.
+This document describes the recommended Supabase Auth design for the Future Foods React application. It covers Google OAuth, JWTs, session handling, and an organization-aware RBAC data model.
 
 > **Current state:** The frontend is a client-rendered Vite/React app using `@supabase/supabase-js`. The Supabase client persists the session and refreshes tokens automatically. The local Supabase config sets a one-hour JWT expiry, enables refresh-token rotation, enables signup, and disables anonymous sign-in. There are currently no app-owned profile, organization, membership, or RBAC tables in the migrations. This document is a proposed design, not a description of already deployed behavior.
 
@@ -8,7 +8,7 @@ This document describes the recommended Supabase Auth design for the Future Food
 
 Keep these responsibilities separate:
 
-1. **Authentication:** Supabase Auth establishes the user's identity using Google OAuth or email/password.
+1. **Authentication:** Supabase Auth establishes the user's identity using Google OAuth.
 2. **Session:** Supabase Auth issues and refreshes the user's access and refresh tokens.
 3. **Authorization:** PostgreSQL grants and Row Level Security (RLS) policies decide what that identity can do to data. React route guards only control presentation and are not security boundaries.
 
@@ -16,18 +16,11 @@ The browser may use the Supabase publishable key. Never expose a Supabase secret
 
 ## Authentication methods
 
-### Email and password
-
-- Keep email confirmation enabled in production. Use a production SMTP provider for confirmation, invitation, and password-reset messages.
-- Use `signUp`, `signInWithPassword`, `resetPasswordForEmail`, and `updateUser` from `supabase.auth`.
-- Return non-enumerating responses for sign-in, signup, and password-reset flows where appropriate; do not reveal whether an email is registered.
-- Enforce a useful password minimum and enable Supabase Auth rate limits/CAPTCHA as appropriate. The local config currently uses an eight-character UI hint but Auth config's configured minimum is six; align the server-side production policy with the intended standard (at least 8, preferably a stronger policy or MFA for privileged users).
-- Require recent reauthentication for sensitive account changes, such as changing email/password or linking an identity.
-
 ### Google OAuth
 
 - Configure the Google OAuth client and Supabase Google provider with exact production callback and redirect URLs. Keep development URLs separate and narrowly allow-listed.
-- Start login with `signInWithOAuth({ provider: 'google', options: { redirectTo } })` and return users to a dedicated callback route.
+- The browser starts sign-in with `signInWithOAuth` and returns to the application origin. Keep that origin in the Supabase redirect URL allowlist.
+- Enable Google and disable the Email provider in hosted Supabase. Keep new user signup enabled so a first Google sign-in can create an account.
 - Treat the provider as an identity source. Supabase Auth owns the app session. A Google access token is only needed if the app calls Google APIs; Supabase does not refresh Google provider tokens for the application.
 - Do not automatically merge identities based only on matching email unless the provider's verified-email and account-linking behavior has been carefully reviewed. Account linking should be an authenticated, deliberate flow.
 
@@ -185,8 +178,8 @@ Distinguish organization administrators from platform operators. Platform-level 
 
 - [ ] Confirm whether the app is single-tenant or organization/multi-tenant before adding role tables.
 - [ ] Configure Google credentials, exact callback URLs, and allowed redirects for each environment.
-- [ ] Enable production email confirmation, set up SMTP, and verify reset/confirmation redirects.
-- [ ] Align production password policy, rate limits, CAPTCHA, and MFA requirements with risk.
+- [ ] Verify Google is the only enabled sign-in provider in hosted Supabase.
+- [ ] Align production rate limits, CAPTCHA, and MFA requirements with risk.
 - [ ] Add app-owned identity/membership tables via versioned migrations; do not edit Supabase-managed Auth tables.
 - [ ] Enable RLS and least-privilege grants on each exposed table and storage bucket.
 - [ ] Add tests for cross-user and cross-organization denial, role assignment, and every permitted action.
@@ -198,7 +191,6 @@ Distinguish organization administrators from platform operators. Platform-level 
 - [Supabase Auth overview](https://supabase.com/docs/guides/auth)
 - [Supabase React quickstart](https://supabase.com/docs/guides/auth/quickstarts/react)
 - [Supabase Google sign-in](https://supabase.com/docs/guides/auth/social-login/auth-google)
-- [Supabase password authentication](https://supabase.com/docs/guides/auth/passwords)
 - [Supabase sessions](https://supabase.com/docs/guides/auth/sessions)
 - [Supabase JWTs](https://supabase.com/docs/guides/auth/jwts)
 - [Supabase Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security)

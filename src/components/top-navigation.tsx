@@ -215,36 +215,21 @@ export function TopNavigation() {
                   <ShoppingCart /> Cart{itemCount > 0 && ` (${itemCount})`}
                 </Link>
                 {!user && (
-                  <>
-                    <Link
-                      to="/sign-in"
-                      className={buttonVariants({ variant: "outline" })}
-                      onClick={closeMobileMenu}
-                    >
-                      {t("navigation.signIn")}
-                    </Link>
-                    <Link
-                      to="/sign-up"
-                      className={buttonVariants()}
-                      onClick={closeMobileMenu}
-                    >
-                      {t("navigation.signUp")}
-                    </Link>
-                  </>
+                  <Link
+                    to="/sign-in"
+                    className={buttonVariants()}
+                    onClick={closeMobileMenu}
+                  >
+                    {t("navigation.signIn")}
+                  </Link>
                 )}
               </div>
             </SheetContent>
           </Sheet>
           {!user && (
-            <div className="hidden items-center gap-1 md:flex">
-              <Link
-                to="/sign-in"
-                className={buttonVariants({ variant: "ghost", size: "sm" })}
-              >
+            <div className="hidden md:flex">
+              <Link to="/sign-in" className={buttonVariants({ size: "sm" })}>
                 {t("navigation.signIn")}
-              </Link>
-              <Link to="/sign-up" className={buttonVariants({ size: "sm" })}>
-                {t("navigation.signUp")}
               </Link>
             </div>
           )}

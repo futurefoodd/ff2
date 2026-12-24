@@ -4,7 +4,7 @@ This is a template for a new Vite project with React, TypeScript, and shadcn/ui.
 
 ## docker command
 
-docker run -d --name ff2-be --rm --env-file .env -p 8443:8443 ff2-be:1.0
+docker run --it -d --name ff2-be --env-file .env.production -p 8443:8443 ff2-be:1.0
 
 docker build -f dockerfile --target dependencies -t ff2-be:dev .
 
@@ -14,7 +14,7 @@ docker ps --filter "name=ff2-be"
 
 
 ## Dev Bind Mount
-docker run --rm -it --name ff2-be-dev \
+docker run -it --name ff2-be-dev \
   --env-file .env \
   -p 8443:8443 \
   -d \

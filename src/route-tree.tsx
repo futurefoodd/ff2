@@ -1,4 +1,4 @@
-import type { RouteObject } from "react-router-dom"
+import { Navigate, type RouteObject } from "react-router-dom"
 
 import { App, HomePage } from "@/App"
 import { BioTherapeuticsNeurodivergencePage } from "@/pages/bio-therapeutics-neurodivergence-page"
@@ -15,9 +15,6 @@ import { GutBrainAxisProbioticsPage } from "@/pages/gut-brain-axis-probiotics-pa
 import { ProductDetailPage } from "@/pages/product-detail-page"
 import { ProductsPage } from "@/pages/products-page"
 import { SignInPage } from "@/pages/sign-in-page"
-import { SignUpPage } from "@/pages/sign-up-page"
-import { ForgotPasswordPage } from "@/pages/forgot-password-page"
-import { UpdatePasswordPage } from "@/pages/update-password-page"
 import { TourPage } from "@/pages/tour-page"
 // import { UpskillPage } from "@/pages/upskill-page"
 import { SiteLayout } from "@/layout/site-layout"
@@ -47,11 +44,8 @@ export const routeTree = [
             Component: GuestOnly,
             children: [
               { path: "sign-in", Component: SignInPage },
-              { path: "sign-up", Component: SignUpPage },
-              { path: "forgot-password", Component: ForgotPasswordPage },
             ],
           },
-          { path: "update-password", Component: UpdatePasswordPage },
           {
             Component: RequireAuth,
             children: [{ path: "profile", Component: ProfilePage }],

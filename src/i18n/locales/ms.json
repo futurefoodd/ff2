@@ -12,7 +12,6 @@
     "menu": "Menu",
     "openMenu": "Buka menu navigasi",
     "signIn": "Log masuk",
-    "signUp": "Daftar",
     "home": "Utama",
     "products": "Produk",
     "doctorsForum": "Forum doktor",
@@ -24,34 +23,12 @@
   },
   "auth": {
     "returnHome": "Kembali ke laman utama Future Foods",
-    "email": "E-mel",
-    "emailPlaceholder": "anda@contoh.com",
-    "password": "Kata laluan",
-    "showPassword": "Tunjukkan kata laluan",
-    "hidePassword": "Sembunyikan kata laluan",
-    "confirmPassword": "Sahkan kata laluan",
-    "continueWith": "Atau teruskan dengan",
     "legal": "Dengan meneruskan, anda bersetuju dengan <terms>Terma Perkhidmatan</terms> dan <privacy>Dasar Privasi</privacy> kami.",
     "signIn": {
-      "title": "Selamat kembali",
-      "description": "Log masuk dengan e-mel dan kata laluan anda.",
-      "apple": "Log masuk dengan Apple",
-      "google": "Log masuk dengan Google",
-      "forgotPassword": "Lupa kata laluan?",
-      "submit": "Log masuk",
-      "noAccount": "Belum mempunyai akaun? <signUp>Daftar</signUp>"
-    },
-    "signUp": {
-      "title": "Cipta akaun anda",
-      "description": "Masukkan e-mel anda untuk mencipta akaun",
-      "emailDescription": "Kami akan menggunakan e-mel ini untuk menghubungi anda dan tidak akan berkongsinya dengan pihak lain.",
-      "passwordHint": "Kata laluan mestilah sekurang-kurangnya 8 aksara.",
-      "submit": "Cipta akaun",
-      "apple": "Daftar dengan Apple",
-      "google": "Daftar dengan Google",
-      "meta": "Daftar dengan Meta",
-      "hasAccount": "Sudah mempunyai akaun? <signIn>Log masuk</signIn>",
-      "imageAlt": "Gula-gula kunyah buah, beri dan bijirin disusun sebagai gubahan makanan berwarna-warni"
+      "title": "Log masuk",
+      "googleSubmitting": "Menyambung ke Google…",
+      "googleError": "Log masuk dengan Google tidak dapat dimulakan. Sila cuba lagi.",
+      "google": "Log masuk dengan Google"
     }
   },
   "dynamic": {
