@@ -45,18 +45,13 @@ export function CartSignInPrompt({
       title={action === "checkout" ? "Checkout" : "Delivery address"}
       description={
         action === "checkout"
-          ? "Sign in or create an account to continue to checkout."
-          : "Sign in or create an account to manage your saved addresses."
+          ? "Sign in with Google to continue to checkout."
+          : "Sign in with Google to manage your saved addresses."
       }
     >
-      <div className="flex flex-wrap gap-2">
-        <Link className={buttonVariants()} to="/sign-in">
-          Sign in
-        </Link>
-        <Link className={buttonVariants({ variant: "outline" })} to="/sign-up">
-          Create account
-        </Link>
-      </div>
+      <Link className={buttonVariants()} to="/sign-in">
+        Sign in
+      </Link>
     </CartDialogContent>
   )
 }

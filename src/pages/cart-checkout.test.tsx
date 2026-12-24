@@ -140,9 +140,7 @@ describe("cart checkout", () => {
         "href",
         "/sign-in"
       )
-      expect(
-        dialog.getByRole("link", { name: "Create account" })
-      ).toHaveAttribute("href", "/sign-up")
+      expect(dialog.getAllByRole("link")).toHaveLength(1)
       fireEvent.click(dialog.getByRole("button", { name: "Close" }))
       await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
     }

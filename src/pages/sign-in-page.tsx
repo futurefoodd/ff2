@@ -9,8 +9,6 @@ export function SignInPage() {
   return (
     <main className="relative flex min-h-svh items-center justify-center overflow-hidden bg-muted/35 px-4 py-12 sm:px-6">
       <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-primary/8 to-transparent" />
-      <div className="absolute top-4 right-4 z-10 sm:top-6 sm:right-6">
-      </div>
       <div className="relative w-full max-w-sm">
         <Link
           to="/"
