@@ -67,11 +67,19 @@ function ProductDetail({ slug }: { slug: string | undefined }) {
   const { addItem } = useCart()
   const [quantity, setQuantity] = useState(1)
 
-  const handleAddToCart = (product: ProductDetailResponse) => {
+  const handleAddToCart = async (product: ProductDetailResponse) => {
     try {
-      addItem(product, quantity)
+      await addItem(product, quantity)
       toast.success(
-        `${quantity} ${quantity === 1 ? "item has" : "items have"} been added to cart`
+        `${quantity} ${quantity === 1 ? "item has" : "items have"} been added to cart`,
+        {
+          position: "bottom-center",
+          closeButton: true,
+          classNames: {
+            toast: "pr-14! max-lg:mb-[calc(4rem+env(safe-area-inset-bottom))]",
+            closeButton: "inset-y-0! right-1! left-auto! my-auto size-11! transform-none! border-0! bg-transparent!",
+          },
+        }
       )
     } catch {
       toast.error("Unable to add this product to your cart. Please try again.")
