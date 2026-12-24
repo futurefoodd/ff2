@@ -134,7 +134,7 @@ export function TopNavigation() {
           <Link
             to="/cart"
             aria-label={`Cart${itemCount > 0 ? `, ${itemCount} items` : ""}`}
-            className={buttonVariants({ variant: "ghost", size: "icon", className: "relative md:hidden" })}
+            className={buttonVariants({ variant: "ghost", size: "icon", className: "relative" })}
           >
             <ShoppingCart />
             {itemCount > 0 && (
@@ -235,31 +235,19 @@ export function TopNavigation() {
               </div>
             </SheetContent>
           </Sheet>
-          <div className="hidden items-center gap-1 md:flex">
-            <Link
-              to="/cart"
-              aria-label="Cart"
-              className={buttonVariants({ variant: "ghost", size: "icon" })}
-            >
-              <ShoppingCart />
-              {itemCount > 0 && (
-                <span className="sr-only">{itemCount} items in cart</span>
-              )}
-            </Link>
-            {!user && (
-              <>
-                <Link
-                  to="/sign-in"
-                  className={buttonVariants({ variant: "ghost", size: "sm" })}
-                >
-                  {t("navigation.signIn")}
-                </Link>
-                <Link to="/sign-up" className={buttonVariants({ size: "sm" })}>
-                  {t("navigation.signUp")}
-                </Link>
-              </>
-            )}
-          </div>
+          {!user && (
+            <div className="hidden items-center gap-1 md:flex">
+              <Link
+                to="/sign-in"
+                className={buttonVariants({ variant: "ghost", size: "sm" })}
+              >
+                {t("navigation.signIn")}
+              </Link>
+              <Link to="/sign-up" className={buttonVariants({ size: "sm" })}>
+                {t("navigation.signUp")}
+              </Link>
+            </div>
+          )}
           <LanguageSelect />
           {user && (
             <DropdownMenu>

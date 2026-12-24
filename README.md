@@ -2,23 +2,27 @@
 
 This is a template for a new Vite project with React, TypeScript, and shadcn/ui.
 
-## Adding components
+## docker command
 
-To add components to your app, run the following command:
+docker run -d --name ff2-be --rm --env-file .env -p 8443:8443 ff2-be:1.0
 
-```bash
-npx shadcn@latest add button
-```
+docker build -f dockerfile --target dependencies -t ff2-be:dev .
 
-This will place the ui components in the `src/components` directory.
+docker logs -f ff2-be
 
-## Using components
+docker ps --filter "name=ff2-be"
 
-To use the components in your app, import them as follows:
 
-```tsx
-import { Button } from "@/components/ui/button"
-```
+## Dev Bind Mount
+docker run --rm -it --name ff2-be-dev \
+  --env-file .env \
+  -p 8443:8443 \
+  -d \
+  --user node \
+  --tmpfs /app/logs:uid=1000,gid=1000,mode=0755 \
+  -v "$PWD/src:/app/src:ro" \
+  -v "$PWD/tsconfig.json:/app/tsconfig.json:ro" \
+  ff2-be:dev npm run dev
 
 ## Supabse CLI Commands
 
@@ -32,6 +36,12 @@ npx supabase status
 npx supabase gen types typescript --local > src/types/supabase.generated.ts
 npx supabase login
 npx supabase link --project-ref your-project-ref
+
+## Cart and checkout
+
+The [cart](src/pages/cart-page.tsx) displays estimated totals from product prices. Guest carts merge into the signed-in account through the [cart service](src/services/cart.ts).
+
+Checkout is UI only. The backend has no routes for quotes, vouchers, orders, Stripe sessions, webhooks or payment status. The payment return page cannot verify a payment or clear the cart.
 
 ## Testing protected consultation forms locally
 
