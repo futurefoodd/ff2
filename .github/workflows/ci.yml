@@ -147,10 +147,18 @@ jobs:
           SSH_PRIVATE_KEY: ${{ secrets.LIGHTSAIL_SSH_PRIVATE_KEY }}
           SSH_KNOWN_HOSTS: ${{ secrets.LIGHTSAIL_KNOWN_HOSTS }}
         run: |
+          if [ -z "$SSH_PRIVATE_KEY" ]; then
+            echo "LIGHTSAIL_SSH_PRIVATE_KEY is empty" >&2
+            exit 1
+          fi
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/lightsail_key
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/lightsail_key ~/.ssh/known_hosts
+          if ! ssh-keygen -y -P '' -f ~/.ssh/lightsail_key >/dev/null 2>&1; then
+            echo "LIGHTSAIL_SSH_PRIVATE_KEY must be an unencrypted private key" >&2
+            exit 1
+          fi
 
       - name: Pull and deploy backend image
         env:
@@ -162,7 +170,7 @@ jobs:
           set -euo pipefail
           image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/ff2-backend:sha-${GITHUB_SHA}"
           ssh_target="${LIGHTSAIL_USER}@${LIGHTSAIL_HOST}"
-          ssh_options=(-i "$HOME/.ssh/lightsail_key" -o BatchMode=yes -o StrictHostKeyChecking=yes)
+          ssh_options=(-i "$HOME/.ssh/lightsail_key" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes)
 
           printf '%s' "$GHCR_READ_TOKEN" |
             ssh "${ssh_options[@]}" "$ssh_target" "docker login ghcr.io --username '$GHCR_USERNAME' --password-stdin"
@@ -173,7 +181,10 @@ jobs:
           container=ff2-be
           trap 'docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
 
-          test -f "$env_file"
+          if [ ! -f "$env_file" ]; then
+            echo "Missing $env_file on the Lightsail server" >&2
+            exit 1
+          fi
           docker pull "$image"
 
           old_image="$(docker inspect --format '{{.Image}}' "$container" 2>/dev/null || true)"
