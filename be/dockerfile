@@ -1,5 +1,9 @@
 # syntax=docker/dockerfile:1
 
+# From be/, pass the backend settings at runtime:
+# docker build -f dockerfile -t ff2-be .
+# docker run --rm --env-file .env.production -p 8443:8443 ff2-be
+
 FROM node:24-alpine AS dependencies
 WORKDIR /app
 
@@ -24,7 +28,10 @@ COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm \
     npm ci --omit=dev
 
+# Winston writes here when the runtime env file enables development logging.
+RUN mkdir -p /app/logs && chown node:node /app/logs
+
 COPY --from=build /app/dist ./dist
 
 USER node
-CMD ["node", "dist/server.js"]
+CMD ["node", "dist/src/server.js"]

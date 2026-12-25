@@ -1,5 +1,6 @@
 import { Mail, Phone } from "lucide-react"
 import { Link, Outlet } from "react-router-dom"
+import { Toaster } from "sonner"
 
 import { CookieConsent } from "@/components/cookie-consent"
 import { DocumentTranslations } from "@/components/document-translations"
@@ -326,6 +327,7 @@ export function App() {
       <DocumentTranslations />
       <Outlet />
       <CookieConsent />
+      <Toaster position="top-center" richColors />
     </>
   )
 }

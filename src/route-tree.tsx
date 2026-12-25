@@ -1,9 +1,11 @@
-import type { RouteObject } from "react-router-dom"
+import { type RouteObject } from "react-router-dom"
 
 import { App, HomePage } from "@/App"
 import { BioTherapeuticsNeurodivergencePage } from "@/pages/bio-therapeutics-neurodivergence-page"
 import { CartPage } from "@/pages/cart-page"
 import { CheckoutPage } from "@/pages/checkout-page"
+import { PaymentCancelPage } from "@/pages/payment-cancel-page"
+import { PaymentSuccessPage } from "@/pages/payment-success-page"
 import { PageNotFound } from "@/pages/page-not-found"
 import { ProfilePage } from "@/pages/profile-page"
 // import { ConsultationsPage } from "@/pages/consultations-page"
@@ -13,9 +15,6 @@ import { GutBrainAxisProbioticsPage } from "@/pages/gut-brain-axis-probiotics-pa
 import { ProductDetailPage } from "@/pages/product-detail-page"
 import { ProductsPage } from "@/pages/products-page"
 import { SignInPage } from "@/pages/sign-in-page"
-import { SignUpPage } from "@/pages/sign-up-page"
-import { ForgotPasswordPage } from "@/pages/forgot-password-page"
-import { UpdatePasswordPage } from "@/pages/update-password-page"
 import { TourPage } from "@/pages/tour-page"
 // import { UpskillPage } from "@/pages/upskill-page"
 import { SiteLayout } from "@/layout/site-layout"
@@ -45,11 +44,8 @@ export const routeTree = [
             Component: GuestOnly,
             children: [
               { path: "sign-in", Component: SignInPage },
-              { path: "sign-up", Component: SignUpPage },
-              { path: "forgot-password", Component: ForgotPasswordPage },
             ],
           },
-          { path: "update-password", Component: UpdatePasswordPage },
           {
             Component: RequireAuth,
             children: [{ path: "profile", Component: ProfilePage }],
@@ -67,6 +63,8 @@ export const routeTree = [
         children: [
           { path: "cart", Component: CartPage },
           { path: "checkout", Component: CheckoutPage },
+          { path: "payment/success", Component: PaymentSuccessPage },
+          { path: "payment/cancel", Component: PaymentCancelPage },
         ],
       },
     ],

@@ -1,84 +1,58 @@
 /* eslint-disable react-refresh/only-export-components */
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react"
-
-type CartProduct = {
-  slug: string
-  name: string
-  price: number
-}
-
-type CartItem = CartProduct & {
-  quantity: number
-}
+import { createContext, useContext, type ReactNode } from "react"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { toast } from "sonner"
+import { AuthContext } from "@/contexts/auth-context"
+import { applyCartChange, cartKey, loadCart } from "@/services/cart"
+import type { CartChange, CartItem, CartProduct } from "@/types/cart"
 
 type CartContextValue = {
   items: CartItem[]
   itemCount: number
-  total: number
-  addItem: (product: CartProduct, quantity?: number) => void
-  updateQuantity: (slug: string, quantity: number) => void
-  removeItem: (slug: string) => void
-  clearCart: () => void
+  isLoading: boolean
+  isSaving: boolean
+  isError: boolean
+  retry: () => void
+  addItem: (product: CartProduct, quantity?: number) => Promise<void>
+  updateQuantity: (productId: string, quantity: number) => void
 }
 
 const CartContext = createContext<CartContextValue | undefined>(undefined)
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([])
-
-  const addItem = useCallback((product: CartProduct, quantity = 1) => {
-    if (quantity <= 0) return
-    setItems((currentItems) => {
-      const existingItem = currentItems.find(
-        (item) => item.slug === product.slug
-      )
-      if (!existingItem) return [...currentItems, { ...product, quantity }]
-
-      return currentItems.map((item) =>
-        item.slug === product.slug
-          ? { ...item, quantity: item.quantity + quantity }
-          : item
-      )
-    })
-  }, [])
-
-  const updateQuantity = useCallback((slug: string, quantity: number) => {
-    setItems((currentItems) =>
-      quantity <= 0
-        ? currentItems.filter((item) => item.slug !== slug)
-        : currentItems.map((item) =>
-            item.slug === slug ? { ...item, quantity } : item
-          )
-    )
-  }, [])
-
-  const removeItem = useCallback((slug: string) => {
-    setItems((currentItems) =>
-      currentItems.filter((item) => item.slug !== slug)
-    )
-  }, [])
-
-  const clearCart = useCallback(() => setItems([]), [])
-
-  const value = useMemo(
-    () => ({
-      items,
-      itemCount: items.reduce((count, item) => count + item.quantity, 0),
-      total: items.reduce((sum, item) => sum + item.price * item.quantity, 0),
-      addItem,
-      updateQuantity,
-      removeItem,
-      clearCart,
-    }),
-    [items, addItem, updateQuantity, removeItem, clearCart]
-  )
+  const userId = useContext(AuthContext)?.user?.id
+  const queryClient = useQueryClient()
+  const queryKey = cartKey(userId)
+  const cartQuery = useQuery({
+    queryKey,
+    queryFn: () => loadCart(userId),
+    gcTime: 0,
+    retry: 1,
+  })
+  const cartMutation = useMutation({
+    scope: { id: queryKey.join(":") },
+    mutationFn: (change: CartChange) => applyCartChange(userId, change),
+    onSettled: () => queryClient.invalidateQueries({ queryKey }),
+  })
+  const items = cartQuery.data ?? []
+  const value: CartContextValue = {
+    items,
+    itemCount: items.reduce((count, item) => count + item.quantity, 0),
+    isLoading: cartQuery.isPending,
+    isSaving: cartMutation.isPending,
+    isError: cartQuery.isError,
+    retry: () => void cartQuery.refetch(),
+    addItem: (product, quantity = 1) =>
+      cartMutation.mutateAsync({ type: "add", product, quantity }),
+    updateQuantity: (productId, quantity) =>
+      cartMutation.mutate(
+        { type: "set", productId, quantity },
+        {
+          onError: () =>
+            toast.error("Could not update your cart. Please try again."),
+        }
+      ),
+  }
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

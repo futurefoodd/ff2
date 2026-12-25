@@ -38,7 +38,7 @@ function orderedImages(product: ProductWithImages) {
     .map(mapImage)
 }
 
-function mapSummary(product: ProductWithImages): ProductSummaryResponse {
+export function mapProductSummary(product: ProductWithImages): ProductSummaryResponse {
   const images = orderedImages(product)
   return {
     id: product.id,
@@ -54,7 +54,7 @@ function mapSummary(product: ProductWithImages): ProductSummaryResponse {
 function mapDetail(product: ProductWithImages): ProductDetailResponse {
   const images = orderedImages(product)
   return {
-    ...mapSummary(product),
+    ...mapProductSummary(product),
     image: images[0] ?? null,
     longDescription: product.long_description,
     hasVideo: product.has_video,
@@ -74,7 +74,7 @@ export async function fetchProducts(): Promise<ProductSummaryResponse[]> {
     .order("id")
 
   if (error) throw error
-  return data.map((product) => mapSummary(product as ProductWithImages))
+  return data.map((product) => mapProductSummary(product as ProductWithImages))
 }
 
 export async function fetchFeaturedProduct(): Promise<ProductSummaryResponse | null> {
@@ -88,7 +88,7 @@ export async function fetchFeaturedProduct(): Promise<ProductSummaryResponse | n
     .maybeSingle()
 
   if (error) throw error
-  return data ? mapSummary(data as ProductWithImages) : null
+  return data ? mapProductSummary(data as ProductWithImages) : null
 }
 
 export async function fetchProductBySlug(
