@@ -13,7 +13,7 @@ import {
 
 function ProductImagePlaceholder({ productName }: { productName: string }) {
   return (
-    <div className="grid aspect-4/3 place-items-center bg-linear-to-br from-primary/20 via-muted to-primary/5">
+    <div className="grid aspect-[3/4] place-items-center bg-muted/30">
       <span className="flex flex-col items-center gap-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">
         <ImageIcon className="size-7" />
         {productName} image
@@ -28,16 +28,10 @@ export function ProductsPage() {
 
   return (
     <div className="min-h-svh bg-background">
-      <main className="mx-auto max-w-7xl px-6 py-16 lg:px-12">
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-12 lg:py-10">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold tracking-wide text-primary uppercase">
+          <p className="text-xs font-semibold tracking-wide text-primary uppercase sm:text-sm">
             Products
-          </p>
-          <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">
-            Fruit-forward treats for everyday snacking
-          </h1>
-          <p className="mt-5 text-lg leading-8 text-muted-foreground">
-            Explore the Future Foods range of soft, chewy fruit treats.
           </p>
         </div>
 
@@ -59,31 +53,37 @@ export function ProductsPage() {
         ) : (
           <section
             aria-label="Product listing"
-            className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-4 md:grid-cols-3 lg:grid-cols-4"
           >
             {products.map((product) => (
               <Link
                 key={product.id}
                 to={`/products/${product.slug}`}
-                className="block"
+                className="group block focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4"
               >
-                <Card className="h-full rounded-3xl py-0 transition-shadow hover:shadow-lg">
+                <Card className="h-full gap-0 rounded-none py-0 shadow-none ring-0">
                   {product.image ? (
                     <img
                       src={product.image.url}
                       alt={product.image.alt || product.name}
-                      className="aspect-4/3 w-full object-cover"
+                      className="aspect-[3/4] w-full bg-muted/20 object-cover transition-opacity group-hover:opacity-90"
                     />
                   ) : (
                     <ProductImagePlaceholder productName={product.name} />
                   )}
-                  <CardHeader>
-                    <CardTitle>{product.name}</CardTitle>
+                  <CardHeader className="gap-1 px-0 pt-3">
+                    <CardTitle className="text-base leading-5 font-semibold">
+                      {product.name}
+                    </CardTitle>
                   </CardHeader>
-                  <CardContent>
-                    <CardDescription className="leading-6">
+                  <CardContent className="px-0 pt-1">
+                    <CardDescription className="mt-1 line-clamp-2 text-sm leading-5">
                       {product.description}
                     </CardDescription>
+                    <p className="text-sm font-medium">
+                      RM {product.price.toFixed(2)}
+                    </p>
+                    
                   </CardContent>
                 </Card>
               </Link>

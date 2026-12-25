@@ -5,7 +5,7 @@
     "types": ["node"],
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "rootDir": "src",
+    "rootDir": ".",
     "outDir": "dist",
     "strict": true,
     "esModuleInterop": true,
@@ -18,6 +18,7 @@
       "@": ["./src"],
       "@components/*": ["./src/components/*"],
       "@utils/*": ["./src/utils/*"],
+      "@services/checkout.js": ["./src/services/checkout.ts"],
       "@services/*": ["./src/services/*"],
       "@config/*": ["./src/config/*"],
       "@ai/*": ["./src/ai/*"],
@@ -28,5 +29,5 @@
       "@client/*": ["./src/client/*"]
     }
   },
-  "include": ["src"]
+  "include": ["src", "services"]
 }
