@@ -34,136 +34,6 @@ export type Database = {
   }
   public: {
     Tables: {
-      addresses: {
-        Row: {
-          address_line_1: string
-          address_line_2: string | null
-          city: string
-          country_code: string
-          created_at: string
-          full_name: string
-          id: string
-          phone: string | null
-          postal_code: string
-          state: string
-          user_id: string | null
-        }
-        Insert: {
-          address_line_1: string
-          address_line_2?: string | null
-          city: string
-          country_code?: string
-          created_at?: string
-          full_name: string
-          id?: string
-          phone?: string | null
-          postal_code: string
-          state: string
-          user_id?: string | null
-        }
-        Update: {
-          address_line_1?: string
-          address_line_2?: string | null
-          city?: string
-          country_code?: string
-          created_at?: string
-          full_name?: string
-          id?: string
-          phone?: string | null
-          postal_code?: string
-          state?: string
-          user_id?: string | null
-        }
-        Relationships: []
-      }
-      cart_items: {
-        Row: {
-          product_id: string
-          quantity: number
-          user_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          product_id: string
-          quantity: number
-          user_id?: string
-        }
-        Update: {
-          product_id?: string
-          quantity?: number
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "cart_items_product_id_fkey"
-            columns: ["product_id"]
-            isOneToOne: false
-            referencedRelation: "products"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      cart_merges: {
-        Row: {
-          merge_id: string
-          user_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          merge_id: string
-          user_id: string
-        }
-        Update: {
-          merge_id?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
-      customer_order_details: {
-        Row: {
-          address_id: string
-          created_at: string
-          email: string
-          full_name: string
-          order_id: string
-          phone: string | null
-          updated_at: string
-        }
-        Insert: {
-          address_id: string
-          created_at?: string
-          email: string
-          full_name: string
-          order_id: string
-          phone?: string | null
-          updated_at?: string
-        }
-        Update: {
-          address_id?: string
-          created_at?: string
-          email?: string
-          full_name?: string
-          order_id?: string
-          phone?: string | null
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "customer_order_details_address_id_fkey"
-            columns: ["address_id"]
-            isOneToOne: false
-            referencedRelation: "addresses"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "customer_order_details_order_id_fkey"
-            columns: ["order_id"]
-            isOneToOne: true
-            referencedRelation: "orders"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       product_images: {
         Row: {
           alt_text: string
@@ -255,10 +125,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      add_cart_items: {
-        Args: { p_items: Json; p_merge_id?: string; p_user_id: string }
-        Returns: undefined
-      }
+      [_ in never]: never
     }
     Enums: {
       [_ in never]: never

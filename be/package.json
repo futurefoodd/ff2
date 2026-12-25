@@ -4,10 +4,9 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev": "NODE_ENV=development tsx watch src/server.ts",
-    "stripe:listen": "stripe listen --events payment_intent.payment_failed,checkout.session.completed,checkout.session.async_payment_succeeded,checkout.session.async_payment_failed,checkout.session.expired --forward-to http://127.0.0.1:8443/api/v1/stripe/webhook",
+    "dev": "tsx watch src/server.ts",
     "build": "tsc -p tsconfig.json && tsc-alias -p tsconfig.json",
-    "start": "NODE_ENV=production node dist/src/server.js",
+    "start": "node dist/server.js",
     "test:ui": "vitest --ui",
     "test": "vitest --config src/vite.config.ts",
     "test:run": "vitest run --config src/vite.config.ts",
@@ -18,7 +17,6 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "@supabase/supabase-js": "^2.120.0",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
@@ -26,7 +24,6 @@
     "jsonwebtoken": "^9.0.3",
     "stripe": "^22.5.0",
     "swagger-ui-express": "^5.0.1",
-    "winston": "^3.19.0",
     "zod": "^4.5.4"
   },
   "devDependencies": {

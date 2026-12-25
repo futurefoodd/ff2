@@ -70,7 +70,7 @@ export function TopNavigation() {
   ]
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background">
+    <header className="border-b bg-background">
       <div className="mx-auto flex min-h-18 max-w-7xl items-center justify-between gap-x-4 px-4 py-3 sm:px-6">
         <div className="flex min-w-0 flex-1 items-center gap-x-4">
           <Link
@@ -131,18 +131,6 @@ export function TopNavigation() {
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
-          <Link
-            to="/cart"
-            aria-label={`Cart${itemCount > 0 ? `, ${itemCount} items` : ""}`}
-            className={buttonVariants({ variant: "ghost", size: "icon", className: "relative" })}
-          >
-            <ShoppingCart />
-            {itemCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 grid min-h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-[10px] leading-none text-primary-foreground">
-                {itemCount > 99 ? "99+" : itemCount}
-              </span>
-            )}
-          </Link>
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger
               render={
@@ -215,24 +203,51 @@ export function TopNavigation() {
                   <ShoppingCart /> Cart{itemCount > 0 && ` (${itemCount})`}
                 </Link>
                 {!user && (
-                  <Link
-                    to="/sign-in"
-                    className={buttonVariants()}
-                    onClick={closeMobileMenu}
-                  >
-                    {t("navigation.signIn")}
-                  </Link>
+                  <>
+                    <Link
+                      to="/sign-in"
+                      className={buttonVariants({ variant: "outline" })}
+                      onClick={closeMobileMenu}
+                    >
+                      {t("navigation.signIn")}
+                    </Link>
+                    <Link
+                      to="/sign-up"
+                      className={buttonVariants()}
+                      onClick={closeMobileMenu}
+                    >
+                      {t("navigation.signUp")}
+                    </Link>
+                  </>
                 )}
               </div>
             </SheetContent>
           </Sheet>
-          {!user && (
-            <div className="hidden md:flex">
-              <Link to="/sign-in" className={buttonVariants({ size: "sm" })}>
-                {t("navigation.signIn")}
-              </Link>
-            </div>
-          )}
+          <div className="hidden items-center gap-1 md:flex">
+            <Link
+              to="/cart"
+              aria-label="Cart"
+              className={buttonVariants({ variant: "ghost", size: "icon" })}
+            >
+              <ShoppingCart />
+              {itemCount > 0 && (
+                <span className="sr-only">{itemCount} items in cart</span>
+              )}
+            </Link>
+            {!user && (
+              <>
+                <Link
+                  to="/sign-in"
+                  className={buttonVariants({ variant: "ghost", size: "sm" })}
+                >
+                  {t("navigation.signIn")}
+                </Link>
+                <Link to="/sign-up" className={buttonVariants({ size: "sm" })}>
+                  {t("navigation.signUp")}
+                </Link>
+              </>
+            )}
+          </div>
           <LanguageSelect />
           {user && (
             <DropdownMenu>
