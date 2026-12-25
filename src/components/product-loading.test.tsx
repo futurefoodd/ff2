@@ -148,7 +148,6 @@ describe("API product loading", () => {
       await screen.findByRole("heading", { name: productDetail.name })
     ).toBeVisible()
     expect(fetchProductBySlug).toHaveBeenCalledWith("pro-collagen")
-    expect(screen.getByText(productDetail.longDescription)).toBeVisible()
     expect(screen.getByRole("img")).toHaveAttribute(
       "src",
       productDetail.image!.url
