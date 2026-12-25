@@ -1,21 +1,3 @@
--- Each signed-in user's cart contains one row per product.
-create table public.cart_items (
-  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
-  product_id uuid not null references public.products(id) on delete cascade,
-  quantity integer not null check (quantity > 0),
-  primary key (user_id, product_id)
-);
-
-alter table public.cart_items enable row level security;
-
-revoke all privileges on public.cart_items from public, anon, authenticated;
-grant select, insert, delete, update (quantity) on public.cart_items to authenticated;
-
-create policy "Users can manage their own cart items"
-on public.cart_items for all to authenticated
-using (user_id = (select auth.uid()))
-with check (user_id = (select auth.uid()));
-
 create table public.product_stocks (
   product_id uuid primary key references public.products(id) on delete cascade,
   quantity_on_hand integer not null default 0 check (quantity_on_hand >= 0),
@@ -86,27 +68,6 @@ create table public.order_items (
   unique (order_id, product_id)
 );
 
--- Keep each Stripe invoice, including any voided invoice that was reissued.
-create table public.order_invoices (
-  stripe_invoice_id text primary key,
-  order_id uuid not null references public.orders(id) on delete restrict,
-  invoice_number text,
-  status text not null check (status in ('draft', 'open', 'paid', 'void', 'uncollectible')),
-  due_at timestamptz,
-  -- Stripe reports this balance in minor currency units (sen for MYR).
-  amount_remaining_minor bigint not null check (amount_remaining_minor >= 0)
-);
-
-create index order_invoices_order_idx on public.order_invoices (order_id);
-create index order_invoices_number_idx on public.order_invoices (invoice_number);
-
-create view public.order_invoice_status with (security_invoker = true) as
-select
-  i.*,
-  (i.status = 'open' and i.amount_remaining_minor > 0
-    and i.due_at is not null and i.due_at < now()) as is_overdue
-from public.order_invoices as i;
-
 create index orders_customer_created_idx
   on public.orders (customer_id, created_at desc)
   where customer_id is not null;
@@ -133,7 +94,6 @@ alter table public.product_stocks enable row level security;
 alter table public.orders enable row level security;
 alter table public.customer_order_details enable row level security;
 alter table public.order_items enable row level security;
-alter table public.order_invoices enable row level security;
 
 -- Catalog clients may display availability for active products. Order and
 -- customer tables deliberately have no browser policies and are accessed only

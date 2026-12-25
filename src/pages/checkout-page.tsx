@@ -12,17 +12,11 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useCart } from "@/contexts/cart-context"
 
-import { formatPrice } from "@/lib/currency"
-import { useCheckoutQuote } from "@/hooks/use-checkout-quote"
+const formatPrice = (price: number) => `RM ${price.toFixed(2)}`
 
 export function CheckoutPage() {
-  const { items, isLoading, isError } = useCart()
-  const { quote, query } = useCheckoutQuote(items)
+  const { items, total, clearCart } = useCart()
   const [isComplete, setIsComplete] = useState(false)
-
-  if (isLoading) return <p role="status">Loading your cart…</p>
-  if (isError || query.isError)
-    return <Link to="/cart">Unable to load checkout. Return to cart</Link>
 
   if (items.length === 0 && !isComplete)
     return (
@@ -84,6 +78,7 @@ export function CheckoutPage() {
                 className="grid gap-5 sm:grid-cols-2"
                 onSubmit={(event) => {
                   event.preventDefault()
+                  clearCart()
                   setIsComplete(true)
                 }}
               >
@@ -107,12 +102,8 @@ export function CheckoutPage() {
                   <Label htmlFor="postcode">Postcode</Label>
                   <Input id="postcode" required />
                 </div>
-                <Button
-                  className="sm:col-span-2"
-                  type="submit"
-                  disabled={!quote}
-                >
-                  Place order · {formatPrice(quote?.total)}
+                <Button className="sm:col-span-2" type="submit">
+                  Place order · {formatPrice(total)}
                 </Button>
               </form>
             </CardContent>
@@ -130,17 +121,12 @@ export function CheckoutPage() {
                   <span>
                     {item.name} × {item.quantity}
                   </span>
-                  <span>
-                    {formatPrice(
-                      quote?.lines.find((line) => line.productId === item.id)
-                        ?.subtotal
-                    )}
-                  </span>
+                  <span>{formatPrice(item.price * item.quantity)}</span>
                 </div>
               ))}
               <div className="flex justify-between border-t pt-4 text-lg font-semibold">
                 <span>Total</span>
-                <span>{formatPrice(quote?.total)}</span>
+                <span>{formatPrice(total)}</span>
               </div>
             </CardContent>
           </Card>

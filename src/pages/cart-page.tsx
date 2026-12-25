@@ -1,4 +1,4 @@
-import { ShoppingBag } from "lucide-react"
+import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react"
 import { Link } from "react-router-dom"
 
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -10,56 +10,18 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { useCart } from "@/contexts/cart-context"
-import { useAuth } from "@/contexts/auth-context"
-import { CartItemList } from "@/components/cart/cart-item-list"
-import { CartOrderSummary } from "@/components/cart/cart-order-summary"
-import { CreditOrderConfirmation } from "@/components/cart/credit-order-confirmation"
-import { useCartCheckout } from "@/hooks/use-cart-checkout"
-import { DeliveryAddressDialog } from "@/components/delivery-address-dialog"
-import { StickyCartBar } from "@/components/sticky-cart-bar"
+
+const formatPrice = (price: number) => `RM ${price.toFixed(2)}`
 
 export function CartPage() {
-  const { user } = useAuth()
-  return <CustomerCart key={user?.id ?? "guest"} />
-}
-
-function CustomerCart() {
-  const { items, updateQuantity, isLoading, isSaving, isError, retry } =
-    useCart()
-  const { user } = useAuth()
-  const {
-    selection,
-    deliveryAddresses,
-    selectedAddress,
-    selectAddress,
-    controls,
-    summary,
-    creditOrder,
-  } = useCartCheckout(items, isSaving)
-
-  if (creditOrder) return <CreditOrderConfirmation {...creditOrder} />
-  if (isLoading)
-    return (
-      <p className="p-8" role="status">
-        Loading your cart…
-      </p>
-    )
-  if (isError)
-    return (
-      <main className="space-y-4 p-8">
-        <p role="alert">Could not load your cart.</p>
-        <Button onClick={retry}>Try again</Button>
-      </main>
-    )
+  const { items, total, updateQuantity, removeItem } = useCart()
 
   return (
     <div className="min-h-svh bg-background">
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-12 lg:py-12">
-        <h1 className="text-3xl font-semibold tracking-tight">
-          Bag ({items.length})
-        </h1>
+      <main className="mx-auto max-w-7xl px-6 py-16 lg:px-12">
+        <h1 className="text-4xl font-semibold tracking-tight">Your cart</h1>
         {items.length === 0 ? (
-          <Card className="mt-8 max-w-xl rounded-3xl">
+          <Card className="mt-10 max-w-xl rounded-3xl">
             <CardHeader>
               <ShoppingBag className="size-8 text-primary" />
               <CardTitle className="mt-3">Your cart is empty</CardTitle>
@@ -72,41 +34,77 @@ function CustomerCart() {
             </CardContent>
           </Card>
         ) : (
-          <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_22rem]">
-            <section className="space-y-8" aria-label="Cart items">
-              <div inert={controls.isSubmittingCheckout}>
-                <DeliveryAddressDialog
-                  userId={user?.id}
-                  deliveryAddresses={deliveryAddresses}
-                  selectedAddress={selectedAddress}
-                  onSelect={selectAddress}
-                />
-              </div>
-              <CartItemList
-                items={items}
-                quote={controls.quote}
-                deselectedSlugs={selection.deselectedSlugs}
-                isAllSelected={selection.isAllSelected}
-                onToggleAll={selection.toggleAll}
-                onToggle={selection.toggleItem}
-                isSubmittingCheckout={controls.isSubmittingCheckout}
-                isSaving={isSaving}
-                updateQuantity={updateQuantity}
-              />
-            </section>
-            <CartOrderSummary {...controls} {...summary} />
+          <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_22rem]">
+            <div className="space-y-4">
+              {items.map((item) => (
+                <Card key={item.slug} className="rounded-3xl">
+                  <CardContent className="flex flex-wrap items-center gap-5 pt-6">
+                    <div className="grid size-20 place-items-center rounded-2xl bg-muted text-xs text-muted-foreground">
+                      Image
+                    </div>
+                    <div className="min-w-40 flex-1">
+                      <h2 className="font-semibold">{item.name}</h2>
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        {formatPrice(item.price)}
+                      </p>
+                    </div>
+                    <div className="flex items-center rounded-full border">
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={`Decrease ${item.name} quantity`}
+                        onClick={() =>
+                          updateQuantity(item.slug, item.quantity - 1)
+                        }
+                      >
+                        <Minus />
+                      </Button>
+                      <span className="w-8 text-center text-sm font-semibold">
+                        {item.quantity}
+                      </span>
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={`Increase ${item.name} quantity`}
+                        onClick={() =>
+                          updateQuantity(item.slug, item.quantity + 1)
+                        }
+                      >
+                        <Plus />
+                      </Button>
+                    </div>
+                    <Button
+                      variant="ghost"
+                      size="icon-sm"
+                      aria-label={`Remove ${item.name}`}
+                      onClick={() => removeItem(item.slug)}
+                    >
+                      <Trash2 />
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            <Card className="h-fit rounded-3xl">
+              <CardHeader>
+                <CardTitle>Order summary</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="flex justify-between border-t pt-4 text-lg font-semibold">
+                  <span>Total</span>
+                  <span>{formatPrice(total)}</span>
+                </div>
+                <Link
+                  to="/checkout"
+                  className={buttonVariants({ className: "mt-6 w-full" })}
+                >
+                  Proceed to checkout
+                </Link>
+              </CardContent>
+            </Card>
           </div>
         )}
       </main>
-      {items.length > 0 && (
-        <StickyCartBar
-          mode="cart"
-          {...controls}
-          isAllSelected={selection.isAllSelected}
-          onToggleAll={selection.toggleAll}
-        />
-      )}
-      {items.length > 0 && <div className="h-24 lg:hidden" />}
     </div>
   )
 }
